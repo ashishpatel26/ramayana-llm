@@ -301,7 +301,7 @@ const M=[
   {f:"jatayu-hi-11m",n:"Jatayu-hi-11M",p:11.4,l:4,d:256,h:"4 / 4",c:256,cap:"Tiny base model: the smoke test that proved the pipeline."},
   {f:"hanuman-hi-42m",n:"Hanuman-hi-42M",p:42.1,l:8,d:512,h:"8 / 8",c:512,cap:"Small base model: 229M Hindi tokens, validation perplexity 46.4."},
   {f:"angad-hi-42m",n:"Angad-hi-42M",p:42.1,l:8,d:512,h:"8 / 8",c:512,cap:"Hanuman instruction-tuned on 41,870 Hindi Q&A pairs; panel (d) shows the answer-only loss."},
-  {f:"jambavan-hi-100m",n:"Jambavan-hi-100M",p:100.1,l:12,d:768,h:"12 / 4",c:1024,cap:"Main base model with grouped-query attention, currently training (about 1B tokens planned)."}
+  {f:"jambavan-hi-100m",n:"Jambavan-hi-100M",p:100.1,l:12,d:768,h:"12 / 4",c:1024,cap:"Main base model with grouped-query attention, trained on 996M tokens of Wikipedia + Sangraha. Val ppl 30.8."}
 ];
 const fig=document.getElementById("fig"),tabs=[...document.querySelectorAll(".tab")];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -322,7 +322,7 @@ function show(i){
   document.getElementById("cap").textContent=m.cap;
   document.getElementById("open").href="assets/arch/"+m.f+".svg";
   document.getElementById("hf").href="https://huggingface.co/ashishpatel26/"+m.f;
-  document.getElementById("hf").style.display=m.f.startsWith("jambavan")?"none":"";
+  
   count(document.getElementById("k-p"),m.p,v=>v.toFixed(1)+"M");
   count(document.getElementById("k-l"),m.l,v=>Math.round(v));
   count(document.getElementById("k-d"),m.d,v=>Math.round(v));
