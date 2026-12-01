@@ -146,7 +146,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <a class="btn" href="https://huggingface.co/collections/ashishpatel26/ramayana-series-indic-llms-from-scratch-6af7e87d0a621b28fed81feb">Collection</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>4</b><small>models released</small></div>
+    <div class="stat"><b>5</b><small>models released</small></div>
     <div class="stat"><b>100.1M</b><small>parameters (largest)</small></div>
     <div class="stat"><b>1.47B + 37k</b><small>pretraining tokens + Q&amp;A pairs</small></div>
     <div class="stat"><b>6 GB</b><small>RTX 3060 laptop GPU</small></div>
@@ -162,6 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div class="card live"><span class="pill">live</span><div class="dev hi">हनुमान</div><h3><a href="https://huggingface.co/ashishpatel26/hanuman-hi-42m">Hanuman</a></h3><div class="size">42M · Hindi</div><p>Master of speech. Fluent, grammatical Hindi in an encyclopaedic style.</p></div>
     <div class="card live"><span class="pill">live</span><div class="dev hi">अंगद</div><h3><a href="https://huggingface.co/ashishpatel26/angad-hi-42m">Angad</a></h3><div class="size">42M · Hindi chat</div><p>Rama's envoy. Hanuman instruction-tuned on 37k Hindi Q&amp;A pairs, so it answers instead of just continuing.</p></div>
     <div class="card live"><span class="pill">live</span><div class="dev hi">जाम्बवान</div><h3><a href="https://huggingface.co/ashishpatel26/jambavan-hi-100m">Jambavan</a></h3><div class="size">100M · Hindi</div><p>The wise elder. Our biggest base model: grouped-query attention, 1k context, ~1B tokens of Wikipedia + Sangraha web text.</p></div>
+    <div class="card live"><span class="pill">live</span><div class="dev hi">अंगद ²</div><h3><a href="https://huggingface.co/ashishpatel26/angad-hi-100m">Angad 100M</a></h3><div class="size">100M · Hindi chat</div><p>Jambavan instruction-tuned, with pretraining text mixed in to forget less. Gets the capital right.</p></div>
     <div class="card"><span class="pill">planned</span><div class="dev hi">सेतु</div><h3>Setu</h3><div class="size">multilingual</div><p>The bridge to Lanka. One model across Hindi, Marathi, Bengali, Tamil and more.</p></div>
   </div>
 </div></section>
@@ -189,14 +190,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 <section id="angad"><div class="wrap">
   <div class="eyebrow">Angad · instruction-tuned</div>
   <h2>Ask it a question</h2>
-  <p class="lead">Angad is Hanuman fine-tuned for about an hour on 37k Hindi question–answer pairs. Answer perplexity fell from <b>58.4 → 16.9</b>, and it now ends every answer cleanly. It has learned <i>how</i> to answer, but not yet <i>what</i> is true.</p>
+  <p class="lead">Angad comes in two sizes. The 42M one is Hanuman fine-tuned for an hour on 37k Hindi question–answer pairs. The new <b>100M</b> one is Jambavan fine-tuned for ~4 hours, with 15% plain pretraining text mixed in so it forgets less of its Hindi. Answer perplexity: <b>57.7 → 13.9</b> (42M) and <b>28.3 → 10.6</b> (100M). Both have learned <i>how</i> to answer, but not yet <i>what</i> is true.</p>
   <div class="samples">
     <div class="sample"><div class="t hi"><span class="p">प्रश्न: स्वस्थ रहने के तीन उपाय बताइए।</span><br>1. बेहतर भोजन करें … एक स्वस्थ आहार बनाए रखें। 3. नियमित रूप से व्यायाम करें: तनाव कम करने और लगातार व्यायाम करने पर ध्यान केंद्रित करें…</div><div class="note">Follows the "three tips" instruction with a numbered list (and skips number 2).</div></div>
     <div class="sample"><div class="t hi"><span class="p">प्रश्न: होली का त्योहार क्यों मनाया जाता है?</span><br>होली एक लोकप्रिय त्योहार है। यह एक बहुत ही प्राचीन त्योहार है, जो हर साल अक्टूबर के पहले और अंतिम दिनों में मनाया जाता है।</div><div class="note">Right tone, wrong month: Holi falls in Phalgun (March).</div></div>
-    <div class="sample"><div class="t hi"><span class="p">प्रश्न: भारत की राजधानी क्या है?</span><br>चेन्नई</div><div class="note">Answers briefly in the right format, but the fact is wrong. Small models need more parameters to store facts.</div></div>
+    <div class="sample"><div class="t hi"><span class="p">प्रश्न: भारत की राजधानी क्या है?</span><br>चेन्नई</div><div class="note">Angad 42M: right format, wrong fact. Small models need more parameters to store facts.</div></div>
+    <div class="sample"><div class="t hi"><span class="p">प्रश्न: भारत की राजधानी क्या है?</span><br>दिल्ली</div><div class="note">Angad 100M gets it right. But on Holi and health tips it still makes things up ("add salt and sugar"). Never trust its facts.</div></div>
   </div>
   <div class="code"><button class="copy">Copy</button><pre>prompt = "&lt;hi&gt;प्रश्न: होली का त्योहार क्यों मनाया जाता है?\nउत्तर: "
-# model: ashishpatel26/angad-hi-42m  ·  generate until &lt;/s&gt;</pre></div>
+# model: ashishpatel26/angad-hi-100m (or angad-hi-42m)  ·  generate until &lt;/s&gt;</pre></div>
 </div></section>
 
 <section id="results"><div class="wrap">
@@ -215,11 +217,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div class="bar"><span>Jambavan · 100M</span><div class="track"><div class="fill" style="width:35%"></div></div><b>30.8</b></div>
   </div>
   <h3 style="margin-top:36px">Instruction tuning: answer perplexity</h3>
-  <p class="lead">Measured on 380 held-out Hindi question–answer pairs, scoring the answer tokens only. Fine-tuning made answers 3.5× more predictable.</p>
+  <p class="lead">Measured on held-out Hindi question–answer pairs, scoring answer tokens only (all four rows re-measured with one script). Fine-tuning makes answers far more predictable, and the bigger base gives the best chat model.</p>
   <div class="bars">
-    <div class="bar dim"><span>Hanuman · base</span><div class="track"><div class="fill" style="width:100%"></div></div><b>58.4</b></div>
-    <div class="bar"><span>Angad · SFT</span><div class="track"><div class="fill" style="width:29%"></div></div><b>16.9</b></div>
+    <div class="bar dim"><span>Hanuman · base</span><div class="track"><div class="fill" style="width:100%"></div></div><b>57.7</b></div>
+    <div class="bar dim"><span>Jambavan · base</span><div class="track"><div class="fill" style="width:49%"></div></div><b>28.3</b></div>
+    <div class="bar dim"><span>Angad · 42M</span><div class="track"><div class="fill" style="width:24%"></div></div><b>13.9</b></div>
+    <div class="bar"><span>Angad · 100M</span><div class="track"><div class="fill" style="width:18%"></div></div><b>10.6</b></div>
   </div>
+  <h3 style="margin-top:36px">The alignment tax</h3>
+  <p class="lead">Instruction tuning makes a model worse at plain text. On Wikipedia + web text, Angad 42M went from 87.8 to <b>181.9</b> (2× worse). Mixing 15% pretraining batches into Angad 100M's fine-tuning held it to <b>30.8 → 38.9</b> (1.3× worse). The tax shrinks; it does not vanish.</p>
+  <div class="bars">
+    <div class="bar dim"><span>Angad 42M · after SFT</span><div class="track"><div class="fill" style="width:100%"></div></div><b>181.9</b></div>
+    <div class="bar"><span>Angad 100M · after SFT</span><div class="track"><div class="fill" style="width:21%"></div></div><b>38.9</b></div>
+  </div>
+</div>
 </div></section>
 
 <section id="training"><div class="wrap">
